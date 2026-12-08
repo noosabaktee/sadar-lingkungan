@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sadar Lingkungan · Kurangi Plastik, Selamatkan Bumi</title>
+  <meta name="description" content="Website edukasi interaktif tentang pengurangan sampah plastik sehari-hari: belajar, main kuis, ikut tantangan, dan mulai kebiasaan baru.">
+  <meta name="theme-color" content="#67836C">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Font dimuat di latar belakang agar layar loading bisa langsung tampil -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- ============ LAYAR LOADING (CSS kritis, sengaja ditulis di sini) ============ -->
+  <style>
+    html.is-loading, html.is-loading body { overflow: hidden; }
+    body { background: #F6EBD9; }
+    .loader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: grid; place-items: center;
+      background: #F6EBD9; color: #3D5343;
+      font-family: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+      transition: transform .9s cubic-bezier(.76, 0, .24, 1) .15s, border-radius .9s cubic-bezier(.76, 0, .24, 1) .15s;
+      /* pengaman: jika JavaScript gagal, loader tetap hilang sendiri */
+      animation: ld-failsafe .5s 9s forwards;
+    }
+    .loader-leaf { position: absolute; width: min(38vw, 300px); pointer-events: none; opacity: .9; }
+    .loader-leaf.tl { top: 0; left: 0; }
+    .loader-leaf.br { right: 0; bottom: 0; transform: rotate(180deg); }
+    .loader-inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; transition: opacity .35s ease, transform .45s ease; }
+    .loader-sprout { width: 140px; height: 140px; overflow: visible; }
+    .ld-stem { fill: none; stroke: #6E9A72; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 50; stroke-dashoffset: 50; animation: ld-draw .7s .15s cubic-bezier(.22, .8, .24, 1) forwards; }
+    .ld-leaf { transform-box: fill-box; transform: scale(0); }
+    .ld-l { fill: #9CC79A; transform-origin: 100% 100%; animation: ld-grow .6s .7s cubic-bezier(.34, 1.56, .64, 1) forwards, ld-sway-l 2.4s 1.4s ease-in-out infinite; }
+    .ld-r { fill: #7DB07F; transform-origin: 0% 100%; animation: ld-grow .6s .9s cubic-bezier(.34, 1.56, .64, 1) forwards, ld-sway-r 2.4s 1.5s ease-in-out infinite; }
+    .ld-drop { fill: #90C8D5; opacity: 0; animation: ld-drop 1.8s 1.3s cubic-bezier(.55, 0, .9, .5) infinite; }
+    .ld-ripple { fill: none; stroke: #90C8D5; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ld-ripple 1.8s 1.3s ease-out infinite; }
+    .loader-brand { opacity: 0; transition: opacity .4s ease; animation: ld-show .4s 1s forwards; margin: .6rem 0 1.1rem; font-size: 1.5rem; font-weight: 600; letter-spacing: .01em; line-height: 1.1; }
+    .loader-bar { width: 180px; height: 6px; border-radius: 99px; background: rgba(61, 83, 67, .13); overflow: hidden; }
+    .loader-bar span { display: block; height: 100%; width: 8%; border-radius: inherit; background: #67836C; transition: width 1.2s cubic-bezier(.22, .8, .24, 1); }
+    .loader-msg { margin: .8rem 0 0; min-height: 1.4em; font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; font-size: .92rem; color: #6F7D72; }
+    .loader-msg.ld-swap { animation: ld-msg .35s ease; }
+    /* keluar: isi memudar, lalu panel terangkat dengan tepi bawah melengkung */
+    html.is-loaded .loader-inner { opacity: 0; transform: translateY(-16px) scale(.96); }
+    html.is-loaded .loader { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 14vh 14vh; pointer-events: none; }
+    @keyframes ld-draw { to { stroke-dashoffset: 0; } }
+    @keyframes ld-grow { to { transform: scale(1); } }
+    @keyframes ld-sway-l { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1) rotate(-6deg); } }
+    @keyframes ld-sway-r { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1) rotate(6deg); } }
+    @keyframes ld-drop { 0% { opacity: 0; transform: translateY(-30px); } 15% { opacity: 1; } 55% { opacity: 1; transform: translateY(34px); } 60%, 100% { opacity: 0; transform: translateY(34px); } }
+    @keyframes ld-ripple { 0%, 55% { opacity: 0; transform: scale(.3); } 60% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
+    @keyframes ld-msg { from { opacity: 0; transform: translateY(6px); } }
+    .loader.ld-fonts .loader-brand { opacity: 1; }
+    @keyframes ld-show { to { opacity: 1; } }
+    @keyframes ld-failsafe { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) {
+      .loader, .loader * { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; }
+      .loader { animation: ld-failsafe .5s 9s forwards !important; }
+      .ld-stem { stroke-dashoffset: 0; } .ld-leaf { transform: scale(1); } .ld-drop, .ld-ripple { display: none; }
+      html.is-loaded .loader { transform: none; opacity: 0; transition: opacity .3s !important; }
+    }
+  </style>
+  <script>
+    /* Logika layar loading: berdiri sendiri, tidak bergantung pada main.js */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("is-loading");
+      var t0 = Date.now(), done = false, seen = false;
+      try { seen = sessionStorage.getItem("sl_seen") === "1"; } catch (e) {}
+      var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // tampil minimal sebentar agar animasi tunas sempat terlihat (lebih singkat saat refresh)
+      var MIN = reduce ? 300 : (seen ? 700 : 1600), MAX = 7000;
+
+      function set(p, text) {
+        var bar = document.getElementById("loaderBar"), msg = document.getElementById("loaderMsg");
+        if (bar && parseFloat(bar.style.width || 0) < p) bar.style.width = p + "%";
+        if (msg && text && msg.textContent !== text) { msg.textContent = text; msg.classList.remove("ld-swap"); void msg.offsetWidth; msg.classList.add("ld-swap"); }
+      }
+      function hide() {
+        root.classList.remove("is-loading");
+        root.classList.add("is-loaded");
+        var main = document.querySelector("main"); if (main) main.removeAttribute("aria-busy");
+        window.__slReady = true;
+        document.dispatchEvent(new Event("sl:ready"));
+        try { sessionStorage.setItem("sl_seen", "1"); } catch (e) {}
+        setTimeout(function () { var l = document.getElementById("loader"); if (l) l.remove(); }, 1300);
+      }
+      function finish() {
+        if (done) return; done = true;
+        set(100, "Siap! Selamat belajar");
+        setTimeout(hide, Math.max(450, MIN - (Date.now() - t0)));
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        set(40, "Menanam konten…");
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { set(70, "Menyiram tanaman…"); var l = document.getElementById("loader"); if (l) l.classList.add("ld-fonts"); });
+      });
+      window.addEventListener("load", function () {
+        set(88, "Hampir tumbuh…");
+        // tunggu font selesai agar tidak terjadi lompatan huruf, dengan batas waktu
+        var fontWait = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        Promise.race([fontWait, new Promise(function (r) { setTimeout(r, 1500); })]).then(finish);
+      });
+      setTimeout(finish, MAX); // pengaman jika ada berkas yang lambat dimuat
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ LAYAR LOADING ============ -->
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Memuat halaman">
+  <svg class="loader-leaf tl" viewBox="0 0 300 300" aria-hidden="true">
+    <path d="M0 0h230C170 40 150 110 90 150 55 175 25 230 0 250Z" fill="#A9C9AF" opacity=".45"/>
+    <path d="M0 0h140C110 60 70 90 40 140 25 165 10 180 0 185Z" fill="#91B79A" opacity=".35"/>
+  </svg>
+  <svg class="loader-leaf br" viewBox="0 0 300 300" aria-hidden="true">
+    <path d="M0 0h230C170 40 150 110 90 150 55 175 25 230 0 250Z" fill="#A9C9AF" opacity=".45"/>
+    <path d="M0 0h140C110 60 70 90 40 140 25 165 10 180 0 185Z" fill="#91B79A" opacity=".35"/>
+  </svg>
+  <div class="loader-inner">
+    <svg class="loader-sprout" viewBox="0 0 120 120" aria-hidden="true">
+      <path class="ld-drop" d="M60 20c-3 5-6 8-6 12a6 6 0 0 0 12 0c0-4-3-7-6-12Z"/>
+      <ellipse class="ld-ripple" cx="60" cy="103" rx="14" ry="3.5"/>
+      <path d="M20 104c10-8 26-10 40-10s30 2 40 10c-10 4-26 6-40 6s-30-2-40-6Z" fill="#C9AE88"/>
+      <path d="M30 104c8-4 18-6 30-6s22 2 30 6" fill="none" stroke="#B59A78" stroke-width="2" stroke-linecap="round"/>
+      <path class="ld-stem" d="M60 101V56"/>
+      <path class="ld-leaf ld-l" d="M60 76C43 78 31 67 29 51c17-2 29 8 31 25Z"/>
+      <path class="ld-leaf ld-r" d="M60 66C63 47 76 35 93 35c0 18-13 31-33 31Z"/>
+    </svg>
+    <p class="loader-brand">Sadar Lingkungan</p>
+    <div class="loader-bar" aria-hidden="true"><span id="loaderBar"></span></div>
+    <p class="loader-msg" id="loaderMsg">Menyiapkan bibit…</p>
+  </div>
+</div>
+
+<!-- ============ IKON (SVG sprite) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.4 2.5"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-.9 1.8 1.8 0 0 1 0-1.8L7.2 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-.9 1.8 1.8 0 0 0 0-1.8l-1.2-2.1"/><path d="m14 16-3 3 3 3"/><path d="M8.3 13.6 7.2 9.5l-4.1 1.1"/><path d="m9.3 5.8 1.1-1.9A1.8 1.8 0 0 1 12 3a1.8 1.8 0 0 1 1.5.9l4 6.8"/><path d="m13.4 9.6 4.1 1.1 1.1-4.1"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.8 9.8 0 0 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.8 9.8 0 0 1-6.7-2.7L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.5 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c.9-4.4 5-7 9-7 3 0 5.5 3.5 5.5 7s-2.5 7-5.5 7c-4 0-8.1-2.6-9-7Z"/><path d="M6.5 12 2 8.5v7L6.5 12Z"/><path d="M17 11.5h.01"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 6h10l-1.2 14.1a2 2 0 0 1-2 1.9h-3.6a2 2 0 0 1-2-1.9z"/><path d="M6 6h12M9 6V3h6v3M7.5 11h9"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#edukasi">Langsung ke konten</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<!-- ============ NAVIGASI ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner wrap">
+    <a href="#beranda" class="brand" aria-label="Sadar Lingkungan, ke beranda">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M8 33C6 21 13 9 33 6c1 15-6 26-21 27" fill="#A8C9AE"/>
+        <path d="M33 6C24 13 16 22 9 34" fill="none" stroke="#67836C" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Sadar<br>Lingkungan</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Menu utama">
+      <a href="#edukasi">Edukasi</a>
+      <a href="#tips">Tips</a>
+      <a href="#daur-ulang">Daur Ulang</a>
+      <a href="#tantangan">Tantangan</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#artikel">Artikel</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="tool-btn" id="textSizeBtn" type="button" aria-label="Perbesar ukuran teks" title="Ukuran teks">
+        <svg class="ic"><use href="#i-type"/></svg><span class="tool-label" id="textSizeLabel">100%</span>
+      </button>
+      <button class="plant-chip" id="plantBtn" type="button" aria-haspopup="dialog" aria-controls="plantPanel" title="Tanaman & Poin Hijau kamu">
+        <span class="plant-chip-pot" id="plantMini" aria-hidden="true"></span>
+        <span><b id="pointsNav">0</b><small>poin</small></span>
+      </button>
+      <button class="tool-btn menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Panel tanaman (Poin Hijau) -->
+<div class="plant-panel" id="plantPanel" role="dialog" aria-modal="false" aria-labelledby="plantTitle" hidden>
+  <button class="icon-close" data-close-plant aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button>
+  <div class="plant-stage" id="plantBig" aria-hidden="true"></div>
+  <p class="eyebrow">Tanaman kamu</p>
+  <h3 id="plantTitle"><span id="plantStageName">Masih Biji</span></h3>
+  <p class="plant-points"><b id="pointsPanel">0</b> Poin Hijau</p>
+  <div class="meter"><span id="plantMeter"></span></div>
+  <p class="plant-next" id="plantNext">Kumpulkan 30 poin untuk bertunas.</p>
+  <ul class="plant-how">
+    <li><svg class="ic"><use href="#i-help"/></svg> Jawab kuis &amp; mitos-fakta</li>
+    <li><svg class="ic"><use href="#i-recycle"/></svg> Main game Pilah Sampah</li>
+    <li><svg class="ic"><use href="#i-flag"/></svg> Selesaikan tantangan</li>
+    <li><svg class="ic"><use href="#i-book"/></svg> Baca artikel sampai habis</li>
+  </ul>
+  <button class="link-btn" id="resetPoints" type="button">Mulai ulang dari biji</button>
+</div>
+
+<main aria-busy="true">
+
+<!-- ============ BERANDA / HERO ============ -->
+<section class="hero" id="beranda">
+  <svg class="leafy leafy-tl" viewBox="0 0 300 300" aria-hidden="true">
+    <path d="M0 0h230C170 40 150 110 90 150 55 175 25 230 0 250Z" fill="#A9C9AF" opacity=".45"/>
+    <path d="M0 0h140C110 60 70 90 40 140 25 165 10 180 0 185Z" fill="#91B79A" opacity=".35"/>
+  </svg>
+  <svg class="leafy leafy-br" viewBox="0 0 300 300" aria-hidden="true">
+    <path d="M300 300H60c40-30 70-90 130-120 40-20 80-60 110-120Z" fill="#A9C9AF" opacity=".45"/>
+    <path d="M300 300H170c20-40 60-70 90-110 20-25 30-50 40-70Z" fill="#91B79A" opacity=".35"/>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="pill reveal"><svg class="ic"><use href="#i-leaf"/></svg> Edukasi pengurangan sampah plastik sehari-hari</p>
+      <h1 class="reveal" style="--d:.08s">Kurangi Plastik,<br><span class="brush">Selamatkan Bumi.</span></h1>
+      <p class="hero-lead reveal" style="--d:.16s">Bukan sekadar tempat membaca. Di sini kamu bisa <b>belajar</b>, <b>bermain</b>, dan <b>mencoba kebiasaan kecil</b> yang berdampak besar bagi lingkungan. Cocok untuk pelajar, mahasiswa, keluarga, dan seluruh masyarakat.</p>
+      <div class="hero-cta reveal" style="--d:.24s">
+        <a href="#edukasi" class="btn btn-primary">Mulai Belajar <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#daur-ulang-game" class="btn btn-ghost"><svg class="ic"><use href="#i-play"/></svg> Main Pilah Sampah</a>
+      </div>
+      <ul class="hero-facts reveal" style="--d:.32s">
+        <li><b data-count="450">0</b><span>tahun perkiraan<br>botol plastik terurai</span></li>
+        <li><b>1 dari 5</b><span>sampah di Indonesia<br>adalah plastik</span></li>
+        <li><b data-count="5" data-prefix="&lt; " data-suffix=" mm">0</b><span>ukuran mikroplastik,<br>nyaris tak terlihat</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-art reveal" style="--d:.15s">
+      <div class="hero-card">
+        <img src="assets/img/hero.png" alt="Ilustrasi dua tangan memegang tunas tanaman di atas tas belanja kain" width="504" height="592">
+      </div>
+      <div class="float-chip chip-a"><svg class="ic"><use href="#i-bag"/></svg> Bawa tas sendiri</div>
+      <div class="float-chip chip-b"><svg class="ic"><use href="#i-recycle"/></svg> Pilah dari rumah</div>
+      <div class="float-chip chip-c"><svg class="ic"><use href="#i-cup"/></svg> Pakai tumbler</div>
+    </div>
+  </div>
+
+  <!-- Perjalanan pengguna (slide 4) -->
+  <div class="wrap journey" id="perjalanan">
+    <p class="journey-title reveal">Tiga langkah di website ini</p>
+    <ol class="journey-steps">
+      <li class="reveal" style="--d:.05s">
+        <a href="#edukasi" class="jcard jcard-blue">
+          <span class="jnum">1</span>
+          <h3>Memahami</h3>
+          <p class="jtag">Edukasi</p>
+          <p>Kenali fakta, penyebab, dan dampak krisis plastik.</p>
+          <span class="jgo">Ke Edukasi <svg class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+      </li>
+      <li class="reveal" style="--d:.15s">
+        <a href="#tips" class="jcard jcard-sage">
+          <span class="jnum">2</span>
+          <h3>Bergerak</h3>
+          <p class="jtag">Aksi</p>
+          <p>Ubah pola pikir jadi tindakan lewat panduan praktis dan tantangan harian.</p>
+          <span class="jgo">Ke Tips &amp; Tantangan <svg class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+      </li>
+      <li class="reveal" style="--d:.25s">
+        <a href="#kuis" class="jcard jcard-paper">
+          <span class="jnum">3</span>
+          <h3>Terhubung</h3>
+          <p class="jtag">Interaksi</p>
+          <p>Uji wawasan, lihat inspirasi kegiatan, dan bergabung dengan komunitas.</p>
+          <span class="jgo">Ke Kuis &amp; Galeri <svg class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 01 EDUKASI PLASTIK ============ -->
+<section class="section sec-paper" id="edukasi">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-book"/></svg> Edukasi Plastik</p>
+        <h2>Kenali dulu, baru kita bisa mengurangi</h2>
+        <p class="lead">Plastik itu murah, ringan, dan praktis. Itulah sebabnya ia ada di mana-mana dan sulit hilang dari alam.</p>
+      </div>
+    </header>
+
+    <!-- Apa itu plastik -->
+    <div class="split">
+      <div class="reveal">
+        <h3 class="h3">Apa itu plastik?</h3>
+        <p>Plastik adalah bahan buatan yang sebagian besar dibuat dari <b>minyak bumi dan gas alam</b>. Karena sangat awet, plastik tidak membusuk seperti daun atau sisa makanan. Ia hanya <b>pecah menjadi potongan yang makin kecil</b>, sampai menjadi <b>mikroplastik</b> yang bisa masuk ke tanah, air, dan tubuh makhluk hidup.</p>
+        <p>Masalah terbesar ada pada <b>plastik sekali pakai</b>: kantong kresek, sedotan, gelas minuman, dan bungkus sachet. Barang ini dipakai hanya beberapa menit, tetapi bertahan ratusan tahun.</p>
+        <div class="callout">
+          <svg class="ic"><use href="#i-bulb"/></svg>
+          <p><b>Ingat:</b> plastik tidak benar-benar "hilang". Yang terjadi hanyalah ukurannya mengecil.</p>
+        </div>
+      </div>
+      <figure class="browser reveal" style="--d:.1s">
+        <div class="browser-bar"><i></i><i></i><i></i></div>
+        <img src="assets/img/laut.png" alt="Ilustrasi ombak laut dengan rumput laut dan karang" width="490" height="178" loading="lazy">
+        <figcaption>
+          <b>Sampah di darat bisa sampai ke laut.</b>
+          Sampah yang dibuang sembarangan terbawa hujan ke selokan, lalu mengalir ke sungai dan akhirnya ke laut.
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Jenis plastik -->
+    <div class="block reveal" id="jenis-plastik">
+      <div class="block-head">
+        <h3 class="h3">Kenali 7 jenis plastik</h3>
+        <p>Coba lihat bagian bawah botol atau wadah di rumahmu. Ada angka di dalam segitiga. <b>Ketuk angkanya</b> untuk tahu artinya.</p>
+      </div>
+      <div class="resin" role="tablist" aria-label="Jenis plastik berdasarkan kode">
+        <!-- tombol diisi lewat JS -->
+      </div>
+      <div class="resin-detail" id="resinDetail" role="tabpanel" aria-live="polite"></div>
+    </div>
+
+    <!-- Penyebab -->
+    <div class="block reveal">
+      <div class="block-head">
+        <h3 class="h3">Kenapa sampah plastik terus bertambah?</h3>
+      </div>
+      <ol class="causes">
+        <li><span>1</span><div><b>Budaya serba sekali pakai</b><p>Minta kresek untuk barang kecil, beli air kemasan setiap hari.</p></div></li>
+        <li><span>2</span><div><b>Kemasan makin banyak</b><p>Belanja daring dan pesan-antar makanan membawa lapisan bungkus.</p></div></li>
+        <li><span>3</span><div><b>Sampah tidak dipilah</b><p>Plastik bercampur sisa makanan sehingga sulit didaur ulang.</p></div></li>
+        <li><span>4</span><div><b>Fasilitas terbatas</b><p>Belum semua daerah punya bank sampah atau tempat daur ulang.</p></div></li>
+        <li><span>5</span><div><b>Belum jadi kebiasaan</b><p>Banyak yang belum tahu dampaknya atau merasa "cuma satu, tidak apa-apa".</p></div></li>
+      </ol>
+    </div>
+
+    <!-- Dampak -->
+    <div class="block reveal" id="dampak">
+      <div class="block-head">
+        <h3 class="h3">Dampaknya sampai ke mana?</h3>
+        <p>Pilih salah satu untuk melihat apa yang terjadi.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Dampak sampah plastik">
+        <button role="tab" aria-selected="true" aria-controls="dp-tanah" id="tab-tanah"><svg class="ic"><use href="#i-mountain"/></svg> Tanah</button>
+        <button role="tab" aria-selected="false" aria-controls="dp-air" id="tab-air" tabindex="-1"><svg class="ic"><use href="#i-droplet"/></svg> Air &amp; Sungai</button>
+        <button role="tab" aria-selected="false" aria-controls="dp-laut" id="tab-laut" tabindex="-1"><svg class="ic"><use href="#i-fish"/></svg> Laut</button>
+        <button role="tab" aria-selected="false" aria-controls="dp-hidup" id="tab-hidup" tabindex="-1"><svg class="ic"><use href="#i-heart"/></svg> Makhluk Hidup</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="impact" id="dp-tanah" role="tabpanel" aria-labelledby="tab-tanah">
+          <svg class="impact-art" viewBox="0 0 320 220" aria-hidden="true">
+            <rect width="320" height="220" rx="20" fill="#EFE3CC"/>
+            <path d="M0 95h320v105a20 20 0 0 1-20 20H20A20 20 0 0 1 0 200Z" fill="#B88A6A"/>
+            <path d="M0 95c40-8 80 6 120 0s90-10 130-2 50 4 70 2v20H0Z" fill="#9C7356"/>
+            <g class="sway"><path d="M70 95c0-20 4-34 14-44M84 51c-14 0-22 8-24 18 12 1 20-5 24-18Zm0 0c12-2 22 4 24 14-12 3-20-2-24-14Z" fill="#7FA584" stroke="#5E8064" stroke-width="2" stroke-linecap="round"/></g>
+            <g opacity=".95"><rect x="150" y="128" width="46" height="26" rx="6" fill="#E8EEF0" transform="rotate(-12 173 141)"/><path d="M226 150l30-8 6 14-30 9Z" fill="#9FCAD6"/><circle cx="110" cy="160" r="4" fill="#E0E9EC"/><circle cx="240" cy="182" r="3" fill="#E0E9EC"/><circle cx="196" cy="186" r="2.5" fill="#E0E9EC"/><circle cx="60" cy="178" r="3" fill="#E0E9EC"/></g>
+            <path d="M84 96v40M84 120l-12 14M84 112l14 10" stroke="#6E5038" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <text x="20" y="40" font-family="Fredoka" font-size="15" fill="#5B4636">Akar sulit menembus</text>
+          </svg>
+          <div>
+            <h4>Tanah jadi kurang subur</h4>
+            <ul class="ticks">
+              <li>Plastik yang tertimbun menghalangi air dan udara masuk ke tanah.</li>
+              <li>Akar tanaman sulit tumbuh dan cacing tanah berkurang.</li>
+              <li>Zat tambahan pada plastik bisa meresap dan mencemari tanah dalam waktu lama.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="impact" id="dp-air" role="tabpanel" aria-labelledby="tab-air" hidden>
+          <svg class="impact-art" viewBox="0 0 320 220" aria-hidden="true">
+            <rect width="320" height="220" rx="20" fill="#E5EEF0"/>
+            <rect x="30" y="70" width="70" height="60" rx="6" fill="#D9C4A4"/><path d="M24 74l41-30 41 30" fill="#C08B70"/>
+            <rect x="220" y="80" width="70" height="50" rx="6" fill="#D9C4A4"/><path d="M214 84l41-28 41 28" fill="#C08B70"/>
+            <path class="wave-a" d="M0 140c30-10 50 10 80 0s50-10 80 0 50 10 80 0 50-10 80 0v60a20 20 0 0 1-20 20H20A20 20 0 0 1 0 200Z" fill="#8FC2D0"/>
+            <path class="wave-b" d="M0 160c30-8 50 8 80 0s50-8 80 0 50 8 80 0 50-8 80 0v40a20 20 0 0 1-20 20H20A20 20 0 0 1 0 200Z" fill="#6FA9BA"/>
+            <rect x="120" y="146" width="22" height="14" rx="3" fill="#F4F1EA" transform="rotate(14 131 153)"/><path d="M172 150l14-4 4 10-14 4Z" fill="#E8B79F"/><circle cx="210" cy="158" r="5" fill="#F4F1EA"/>
+            <text x="20" y="34" font-family="Fredoka" font-size="15" fill="#3E6470">Selokan tersumbat, banjir</text>
+          </svg>
+          <div>
+            <h4>Saluran tersumbat, banjir datang</h4>
+            <ul class="ticks">
+              <li>Kantong dan bungkus plastik menyumbat got dan gorong-gorong.</li>
+              <li>Saat hujan deras, air meluap ke jalan dan rumah warga.</li>
+              <li>Sungai tercemar sehingga airnya tidak layak dipakai.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="impact" id="dp-laut" role="tabpanel" aria-labelledby="tab-laut" hidden>
+          <svg class="impact-art" viewBox="0 0 320 220" aria-hidden="true">
+            <rect width="320" height="220" rx="20" fill="#CFE5EB"/>
+            <path d="M0 60c40-10 60 10 100 0s60-10 100 0 70 10 120 0v140a20 20 0 0 1-20 20H20A20 20 0 0 1 0 200Z" fill="#7FB6C6"/>
+            <path d="M0 200c20-14 40-14 60-6s50 6 70-2 70-8 100 0 60 8 90 0a20 20 0 0 1-20 28H20A20 20 0 0 1 0 200Z" fill="#E7CFA8"/>
+            <g class="swim"><ellipse cx="200" cy="120" rx="34" ry="22" fill="#9BB59A"/><circle cx="234" cy="114" r="10" fill="#9BB59A"/><path d="M180 104l-12-10M182 138l-14 8M216 104l10-12M214 138l12 10" stroke="#7E9C7E" stroke-width="7" stroke-linecap="round"/><circle cx="238" cy="111" r="2" fill="#2C3A31"/><path d="M190 112c6-6 16-6 22 0" stroke="#7E9C7E" stroke-width="2" fill="none"/></g>
+            <path class="float-y" d="M90 100c10-12 26-12 30 0 4 14-6 30-16 30s-20-16-14-30Z" fill="#EEF4F5" opacity=".85"/>
+            <path d="M118 104c4 6 4 14 0 22" stroke="#D2DEE1" stroke-width="2" fill="none"/>
+            <path d="M40 200c0-16 6-28 4-40M60 200c0-12-6-22-2-34" stroke="#5E8C70" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <text x="20" y="38" font-family="Fredoka" font-size="15" fill="#2F5B67">Kantong mirip ubur-ubur</text>
+          </svg>
+          <div>
+            <h4>Hewan laut terjerat dan tertipu</h4>
+            <ul class="ticks">
+              <li>Penyu bisa mengira kantong plastik yang melayang adalah ubur-ubur, lalu memakannya.</li>
+              <li>Burung laut dan ikan bisa terjerat tali, jaring, atau ring minuman.</li>
+              <li>Plastik di laut pecah menjadi mikroplastik yang dimakan hewan kecil.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="impact" id="dp-hidup" role="tabpanel" aria-labelledby="tab-hidup" hidden>
+          <svg class="impact-art" viewBox="0 0 320 220" aria-hidden="true">
+            <rect width="320" height="220" rx="20" fill="#F2E4D4"/>
+            <g fill="none" stroke-width="3" stroke-linecap="round">
+              <circle cx="70" cy="110" r="34" fill="#CFE5EB" stroke="#7FB6C6"/><path d="M52 110c8-10 26-10 34 0-8 10-26 10-34 0Z" fill="#7FB6C6" stroke="none"/>
+              <path d="M112 110h30M136 102l8 8-8 8" stroke="#B5664A"/>
+              <circle cx="180" cy="110" r="34" fill="#E6EEE2" stroke="#91AE8F"/><path d="M164 112c10-14 28-14 36 0-8 12-28 12-36 0Z" fill="#91AE8F" stroke="none"/>
+              <path d="M222 110h30M246 102l8 8-8 8" stroke="#B5664A"/>
+              <circle cx="286" cy="96" r="12" fill="#E8C3A8" stroke="#C08B70"/><path d="M270 140c0-16 8-26 16-26s16 10 16 26" fill="#E8C3A8" stroke="#C08B70"/>
+            </g>
+            <g fill="#B5664A"><circle cx="60" cy="96" r="2.5"/><circle cx="82" cy="124" r="2"/><circle cx="170" cy="96" r="2.5"/><circle cx="196" cy="124" r="2"/><circle cx="180" cy="126" r="1.8"/></g>
+            <text x="20" y="40" font-family="Fredoka" font-size="15" fill="#6E4A3A">Rantai makanan</text>
+            <text x="20" y="186" font-family="Plus Jakarta Sans" font-size="12" fill="#6E4A3A">plankton → ikan → manusia</text>
+          </svg>
+          <div>
+            <h4>Kembali ke piring kita</h4>
+            <ul class="ticks">
+              <li>Mikroplastik berpindah lewat rantai makanan: plankton, ikan, lalu manusia.</li>
+              <li>Peneliti sudah menemukan mikroplastik di garam, air minum, dan makanan laut.</li>
+              <li>Membakar plastik menghasilkan asap beracun yang berbahaya untuk paru-paru.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mesin waktu -->
+    <div class="block timebox reveal" id="mesin-waktu">
+      <div class="block-head">
+        <h3 class="h3">Mesin waktu sampah</h3>
+        <p>Geser untuk melihat berapa lama sampah butuh waktu untuk terurai di alam. Sampah yang <b>berubah hijau</b> berarti sudah terurai.</p>
+      </div>
+      <div class="time-control">
+        <label for="timeRange" class="time-readout">
+          <span>Dibuang tahun <b id="yearNow">2026</b>, sekarang tahun</span>
+          <strong id="yearLabel">2026</strong>
+          <small id="yearsPassed">0 tahun berlalu</small>
+        </label>
+        <input type="range" id="timeRange" min="0" max="600" step="1" value="0" aria-describedby="yearsPassed">
+        <div class="time-ticks" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600 th</span></div>
+      </div>
+      <ul class="time-items" id="timeItems"></ul>
+      <p class="source">Angka adalah perkiraan umum yang banyak dikutip (sumber: NOAA Marine Debris Program). Waktu sebenarnya bisa berbeda tergantung panas, air, dan cahaya matahari.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 TIPS HARIAN ============ -->
+<section class="section sec-sand" id="tips">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-bulb"/></svg> Tips Harian · Mencegah</p>
+        <h2>Langkah kecil, dilakukan setiap hari</h2>
+        <p class="lead">Cara paling ampuh mengurangi sampah plastik adalah <b>tidak membuatnya sejak awal</b>. Mulai dengan menghitung jejak plastikmu.</p>
+      </div>
+    </header>
+
+    <!-- Kalkulator -->
+    <div class="calc reveal" id="kalkulator">
+      <div class="calc-input">
+        <h3 class="h3">Hitung jejak plastikmu</h3>
+        <p class="muted">Dalam <b>satu minggu</b>, kira-kira berapa banyak yang kamu pakai?</p>
+        <div class="steppers" id="steppers"></div>
+      </div>
+      <div class="calc-output" aria-live="polite">
+        <p class="eyebrow light">Dalam setahun, kamu menghasilkan</p>
+        <p class="big-num"><span id="calcYear">0</span><small>buah plastik</small></p>
+        <p class="calc-kg">≈ <b id="calcKg">0</b> kg sampah plastik</p>
+        <div class="calc-bar" id="calcBar"></div>
+        <p class="calc-compare" id="calcCompare">Isi jumlah di samping untuk melihat hasilnya.</p>
+        <p class="calc-tip" id="calcTip"></p>
+        <p class="source light">Berat per barang adalah perkiraan rata-rata.</p>
+      </div>
+    </div>
+
+    <!-- Kartu tukar -->
+    <div class="block reveal">
+      <div class="block-head">
+        <h3 class="h3">Tukar kebiasaan</h3>
+        <p><b>Ketuk kartunya</b> untuk melihat penggantinya yang lebih ramah lingkungan.</p>
+      </div>
+      <div class="swaps" id="swaps"></div>
+    </div>
+
+    <!-- Tip hari ini -->
+    <div class="daily reveal">
+      <div class="daily-icon"><svg class="ic"><use href="#i-bulb"/></svg></div>
+      <div class="daily-body">
+        <p class="eyebrow">Tip hari ini</p>
+        <p class="daily-text" id="dailyTip">…</p>
+      </div>
+      <button class="btn btn-small btn-ghost" id="nextTip" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Tip lain</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 DAUR ULANG ============ -->
+<section class="section sec-cream" id="daur-ulang">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-recycle"/></svg> Daur Ulang · Memilah &amp; Menyalurkan</p>
+        <h2>Sampah yang dipilah punya nilai</h2>
+        <p class="lead">Kalau plastik sudah terlanjur dipakai, pastikan ia tidak berakhir di selokan atau laut. Pilah, bersihkan, lalu salurkan.</p>
+      </div>
+    </header>
+
+    <!-- Siklus -->
+    <div class="cycle-wrap reveal">
+      <div class="cycle" id="cycle">
+        <svg class="cycle-ring" viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <marker id="ah-s" viewBox="0 0 10 10" refX="4" refY="5" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" orient="auto"><path d="M0 0l10 5-10 5z" fill="#91AE8F"/></marker>
+            <marker id="ah-c" viewBox="0 0 10 10" refX="4" refY="5" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" orient="auto"><path d="M0 0l10 5-10 5z" fill="#D9967A"/></marker>
+            <marker id="ah-k" viewBox="0 0 10 10" refX="4" refY="5" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7FB6C6"/></marker>
+          </defs>
+          <circle cx="150" cy="160" r="100" fill="none" stroke="rgba(61,83,67,.08)" stroke-width="2" stroke-dasharray="4 8"/>
+          <path d="M208.8 79.1A100 100 0 0 1 247.5 142" stroke="#91AE8F" marker-end="url(#ah-s)"/>
+          <path d="M190.7 251.4A100 100 0 0 1 117.5 254.6" stroke="#D9967A" marker-end="url(#ah-c)"/>
+          <path d="M50.5 149.5A100 100 0 0 1 84.4 84.6" stroke="#7FB6C6" marker-end="url(#ah-k)"/>
+        </svg>
+        <button class="cnode cnode-sage is-on" data-step="0" type="button"><svg class="ic"><use href="#i-bag"/></svg><span>Mencegah</span></button>
+        <button class="cnode cnode-clay" data-step="1" type="button"><svg class="ic"><use href="#i-trash"/></svg><span>Memilah</span></button>
+        <button class="cnode cnode-sky" data-step="2" type="button"><svg class="ic"><use href="#i-bank"/></svg><span>Menyalurkan</span></button>
+      </div>
+      <div class="cycle-info" id="cycleInfo" aria-live="polite"></div>
+    </div>
+
+    <!-- Langkah memilah -->
+    <div class="block reveal">
+      <div class="block-head">
+        <h3 class="h3">Panduan memilah dalam 4 langkah</h3>
+      </div>
+      <ol class="steps4">
+        <li><span class="s-ic"><svg class="ic"><use href="#i-trash"/></svg></span><b>Pisahkan</b><p>Siapkan minimal dua wadah di rumah: <em>organik</em> (sisa makanan, daun) dan <em>anorganik</em> (plastik, kertas, kaleng).</p></li>
+        <li><span class="s-ic"><svg class="ic"><use href="#i-droplet"/></svg></span><b>Bilas</b><p>Bilas sisa makanan atau minuman dari botol dan wadah agar tidak bau dan bisa diterima pendaur ulang.</p></li>
+        <li><span class="s-ic"><svg class="ic"><use href="#i-sun"/></svg></span><b>Keringkan &amp; pipihkan</b><p>Keringkan, lalu pipihkan botol dan kardus supaya hemat tempat.</p></li>
+        <li><span class="s-ic"><svg class="ic"><use href="#i-bank"/></svg></span><b>Salurkan</b><p>Bawa ke bank sampah, pengepul, atau titik daur ulang terdekat.</p></li>
+      </ol>
+    </div>
+
+    <!-- Bank sampah -->
+    <div class="bank reveal">
+      <div class="bank-copy">
+        <p class="eyebrow">Sirkulasi</p>
+        <h3 class="h3">Bagaimana cara kerja bank sampah?</h3>
+        <p>Bank sampah bekerja seperti bank biasa, hanya saja yang ditabung adalah <b>sampah terpilah</b>. Sampahmu ditimbang, dihargai sesuai jenisnya, lalu dicatat di buku tabungan.</p>
+        <p class="muted">Tanyakan ke pengurus RT/RW, kelurahan, atau dinas lingkungan hidup setempat untuk mengetahui bank sampah terdekat.</p>
+      </div>
+      <ol class="bank-flow">
+        <li><b>1</b><span>Pilah &amp; bersihkan di rumah</span></li>
+        <li><b>2</b><span>Setor ke bank sampah</span></li>
+        <li><b>3</b><span>Ditimbang &amp; dicatat</span></li>
+        <li><b>4</b><span>Jadi tabungan</span></li>
+      </ol>
+    </div>
+
+    <!-- GAME: Pilah Sampah -->
+    <div class="game reveal" id="daur-ulang-game">
+      <div class="game-head">
+        <div>
+          <p class="eyebrow"><svg class="ic"><use href="#i-play"/></svg> Mini Game</p>
+          <h3 class="h3">Pilah Sampah!</h3>
+          <p class="muted">Seret sampah ke tempat yang benar, atau <b>ketuk tempat sampahnya</b>.</p>
+        </div>
+        <div class="game-stats" aria-live="polite">
+          <div><small>Skor</small><b id="gScore">0</b></div>
+          <div><small>Waktu</small><b id="gTime">60</b></div>
+          <div><small>Terbaik</small><b id="gBest">0</b></div>
+        </div>
+      </div>
+
+      <div class="game-stage" id="gameStage">
+        <!-- Layar awal -->
+        <div class="g-screen" id="gStart">
+          <div class="g-bins-preview" aria-hidden="true">
+            <span class="b-org"></span><span class="b-ano"></span><span class="b-b3"></span><span class="b-res"></span>
+          </div>
+          <h4>Siap memilah?</h4>
+          <p>Ada 4 tempat sampah: <b class="t-org">Organik</b>, <b class="t-ano">Anorganik</b>, <b class="t-b3">B3</b> (bahan berbahaya), dan <b class="t-res">Residu</b>.</p>
+          <div class="g-mode" role="radiogroup" aria-label="Pilih mode">
+            <label><input type="radio" name="gmode" value="timed" checked> <span><svg class="ic"><use href="#i-timer"/></svg> Mode Cepat <small>60 detik</small></span></label>
+            <label><input type="radio" name="gmode" value="relax"> <span><svg class="ic"><use href="#i-leaf"/></svg> Mode Santai <small>tanpa waktu</small></span></label>
+          </div>
+          <button class="btn btn-primary" id="gStartBtn" type="button"><svg class="ic"><use href="#i-play"/></svg> Mulai Main</button>
+        </div>
+
+        <!-- Arena -->
+        <div class="g-arena" id="gArena" hidden>
+          <div class="g-meta"><span id="gCount">1 / 16</span><span id="gCombo" class="g-combo"></span></div>
+          <div class="g-item-slot">
+            <div class="g-item" id="gItem" tabindex="0" role="img" aria-label="">
+              <span class="g-emoji" id="gEmoji"></span>
+              <span class="g-name" id="gName"></span>
+            </div>
+          </div>
+          <p class="g-feedback" id="gFeedback" aria-live="assertive"></p>
+          <div class="g-bins">
+            <button class="g-bin b-org" data-bin="organik" type="button"><span class="lid"></span><b>Organik</b><small>sisa makanan, daun</small></button>
+            <button class="g-bin b-ano" data-bin="anorganik" type="button"><span class="lid"></span><b>Anorganik</b><small>plastik, kertas, kaleng</small></button>
+            <button class="g-bin b-b3" data-bin="b3" type="button"><span class="lid"></span><b>B3</b><small>baterai, obat, lampu</small></button>
+            <button class="g-bin b-res" data-bin="residu" type="button"><span class="lid"></span><b>Residu</b><small>sulit diolah</small></button>
+          </div>
+          <button class="link-btn g-stop" id="gStop" type="button">Selesai sekarang</button>
+        </div>
+
+        <!-- Hasil -->
+        <div class="g-screen" id="gEnd" hidden>
+          <div class="g-trophy"><svg class="ic"><use href="#i-trophy"/></svg></div>
+          <h4 id="gEndTitle">Hebat!</h4>
+          <p id="gEndText"></p>
+          <ul class="g-review" id="gReview"></ul>
+          <button class="btn btn-primary" id="gAgain" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Main Lagi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 TANTANGAN ============ -->
+<section class="section sec-sage" id="tantangan">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-flag"/></svg> Fitur Unggulan</p>
+        <h2>Tantangan Ramah Lingkungan</h2>
+        <p class="lead">Ubah pengetahuan jadi kebiasaan. Centang tantangan yang sudah kamu lakukan, kumpulkan lencana, dan lihat tanamanmu tumbuh. Progres tersimpan otomatis di perangkatmu.</p>
+      </div>
+    </header>
+
+    <div class="challenge-grid">
+      <!-- Ponsel -->
+      <div class="phone reveal">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="phone-screen">
+          <div class="phone-top">
+            <div>
+              <small>Progres kamu</small>
+              <b><span id="chDone">0</span> / <span id="chTotal">8</span> selesai</b>
+            </div>
+            <div class="ring" id="chRing" style="--p:0">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="ring-val" cx="18" cy="18" r="15.9"/></svg>
+              <span id="chPct">0%</span>
+            </div>
+          </div>
+          <ul class="ch-list" id="chList"></ul>
+          <button class="link-btn" id="chReset" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Ulangi tantangan</button>
+        </div>
+      </div>
+
+      <div class="challenge-side">
+        <!-- Lencana -->
+        <div class="card reveal">
+          <h3 class="h3">Lencana kamu</h3>
+          <div class="badges" id="badges"></div>
+        </div>
+
+        <!-- 7 hari -->
+        <div class="card reveal" style="--d:.08s">
+          <h3 class="h3">7 hari tanpa kantong plastik</h3>
+          <p class="muted">Setiap hari kamu berhasil menolak kresek, ketuk satu daun.</p>
+          <div class="week" id="week"></div>
+          <p class="week-msg" id="weekMsg"></p>
+        </div>
+
+        <!-- Kartu komitmen -->
+        <div class="card pledge reveal" style="--d:.16s" id="komitmen">
+          <h3 class="h3">Buat kartu komitmenmu</h3>
+          <p class="muted">Tulis nama, pilih janji, lalu unduh kartunya untuk dibagikan.</p>
+          <form id="pledgeForm" class="pledge-form" novalidate>
+            <label class="field">
+              <span>Nama kamu</span>
+              <input type="text" id="pledgeName" maxlength="28" placeholder="Contoh: Sari" required>
+            </label>
+            <label class="field">
+              <span>Janji saya</span>
+              <select id="pledgeText">
+                <option>Selalu membawa tas belanja sendiri</option>
+                <option>Membawa tumbler setiap hari</option>
+                <option>Menolak sedotan plastik</option>
+                <option>Memilah sampah di rumah</option>
+                <option>Menyetor sampah ke bank sampah</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit"><svg class="ic"><use href="#i-sprout"/></svg> Buat Kartu</button>
+          </form>
+          <div class="pledge-out" id="pledgeOut" hidden>
+            <canvas id="pledgeCanvas" width="1080" height="1080" aria-label="Kartu komitmen"></canvas>
+            <div class="pledge-actions">
+              <a class="btn btn-primary btn-small" id="pledgeDownload" download="kartu-komitmen-sadar-lingkungan.png"><svg class="ic"><use href="#i-download"/></svg> Unduh</a>
+              <button class="btn btn-ghost btn-small" id="pledgeShare" type="button" hidden><svg class="ic"><use href="#i-share"/></svg> Bagikan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 KUIS ============ -->
+<section class="section sec-sand" id="kuis">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-help"/></svg> Kuis Edukasi</p>
+        <h2>Seberapa paham kamu soal plastik?</h2>
+        <p class="lead">Jawab pertanyaannya. Setiap jawaban langsung diberi penjelasan, jadi salah pun tetap dapat ilmu.</p>
+      </div>
+    </header>
+
+    <div class="quiz-grid">
+      <!-- Kuis pilihan ganda -->
+      <div class="quiz card reveal" id="quiz">
+        <div class="q-start" id="qStart">
+          <div class="q-ring-big" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52"/></svg>
+            <svg class="ic"><use href="#i-help"/></svg>
+          </div>
+          <h3 class="h3">Kuis Sadar Plastik</h3>
+          <p class="muted">10 soal pilihan ganda · sekitar 3 menit</p>
+          <p class="muted" id="qBestLine"></p>
+          <button class="btn btn-primary" id="qStartBtn" type="button"><svg class="ic"><use href="#i-play"/></svg> Mulai Kuis</button>
+        </div>
+
+        <div class="q-play" id="qPlay" hidden>
+          <div class="q-top">
+            <span class="q-count" id="qCount">Soal 1 dari 10</span>
+            <span class="q-score">Skor <b id="qScore">0</b></span>
+          </div>
+          <div class="meter"><span id="qBar"></span></div>
+          <h3 class="q-text" id="qText"></h3>
+          <div class="q-options" id="qOptions"></div>
+          <div class="q-explain" id="qExplain" hidden></div>
+          <button class="btn btn-primary q-next" id="qNext" type="button" hidden>Lanjut <svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+
+        <div class="q-end" id="qEnd" hidden>
+          <div class="q-ring-big result" id="qResultRing" style="--p:0" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52"/></svg>
+            <b id="qPct">0%</b>
+          </div>
+          <h3 class="h3" id="qEndTitle"></h3>
+          <p id="qEndText" class="muted"></p>
+          <button class="btn btn-primary" id="qRetry" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Coba Lagi</button>
+        </div>
+      </div>
+
+      <!-- Mitos atau Fakta -->
+      <div class="myth card reveal" style="--d:.1s" id="mitos">
+        <p class="eyebrow">Mini Game</p>
+        <h3 class="h3">Mitos atau Fakta?</h3>
+        <div class="myth-stack" id="mythStack">
+          <div class="myth-card" id="mythCard">
+            <span class="myth-n" id="mythN">1/8</span>
+            <p id="mythText"></p>
+          </div>
+        </div>
+        <p class="myth-explain" id="mythExplain" aria-live="polite"></p>
+        <div class="myth-btns" id="mythBtns">
+          <button class="btn myth-no" data-ans="mitos" type="button"><svg class="ic"><use href="#i-x"/></svg> Mitos</button>
+          <button class="btn myth-yes" data-ans="fakta" type="button"><svg class="ic"><use href="#i-check"/></svg> Fakta</button>
+        </div>
+        <button class="btn btn-ghost btn-small" id="mythNext" type="button" hidden>Berikutnya <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 GALERI ============ -->
+<section class="section sec-cream" id="galeri">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-image"/></svg> Galeri Kegiatan</p>
+        <h2>Aksi nyata yang bisa kita tiru</h2>
+        <p class="lead">Gotong royong, bersih pantai, dan kampanye di sekolah atau kampus. Ketuk gambar untuk memperbesar.</p>
+      </div>
+    </header>
+
+    <div class="chips reveal" role="group" aria-label="Saring galeri" id="galFilter">
+      <button class="chip is-on" data-f="semua" type="button">Semua</button>
+      <button class="chip" data-f="pantai" type="button">Bersih Pantai</button>
+      <button class="chip" data-f="gotong" type="button">Gotong Royong</button>
+      <button class="chip" data-f="sekolah" type="button">Sekolah &amp; Kampus</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ 07 ARTIKEL ============ -->
+<section class="section sec-paper" id="artikel">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-num">07</span>
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-file"/></svg> Artikel Lingkungan</p>
+        <h2>Bacaan singkat untuk menambah wawasan</h2>
+        <p class="lead">Kisah inovasi pengganti plastik, kebijakan di berbagai daerah, dan cara memulai gerakan di lingkunganmu.</p>
+      </div>
+    </header>
+
+    <div class="chips reveal" role="group" aria-label="Saring artikel" id="artFilter">
+      <button class="chip is-on" data-f="semua" type="button">Semua</button>
+      <button class="chip" data-f="Inovasi" type="button">Inovasi</button>
+      <button class="chip" data-f="Kebijakan" type="button">Kebijakan</button>
+      <button class="chip" data-f="Wawasan" type="button">Wawasan</button>
+      <button class="chip" data-f="Komunitas" type="button">Komunitas</button>
+    </div>
+    <div class="articles" id="articles"></div>
+  </div>
+</section>
+
+<!-- ============ 08 KONTAK ============ -->
+<section class="section sec-sand" id="kontak">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-num">08</span>
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-mail"/></svg> Kontak &amp; Saran</p>
+        <h2>Punya saran atau ingin berkolaborasi?</h2>
+        <p class="lead">Ceritakan idemu. Masukan dari kamu membantu kami membuat edukasi ini lebih bermanfaat.</p>
+      </div>
+    </header>
+
+    <div class="contact-grid">
+      <form class="card contact-form reveal" id="contactForm" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span>Nama <em>*</em></span>
+            <input type="text" name="nama" id="cNama" autocomplete="name" required>
+            <small class="err" data-for="cNama">Nama belum diisi.</small>
+          </label>
+          <label class="field">
+            <span>Email <i>(opsional)</i></span>
+            <input type="email" name="email" id="cEmail" autocomplete="email">
+            <small class="err" data-for="cEmail">Format email belum benar.</small>
+          </label>
+        </div>
+        <fieldset class="field">
+          <legend>Jenis pesan</legend>
+          <div class="seg">
+            <label><input type="radio" name="jenis" value="Saran" checked><span>Saran</span></label>
+            <label><input type="radio" name="jenis" value="Pertanyaan"><span>Pertanyaan</span></label>
+            <label><input type="radio" name="jenis" value="Kolaborasi"><span>Ajak kolaborasi</span></label>
+          </div>
+        </fieldset>
+        <label class="field">
+          <span>Pesan <em>*</em></span>
+          <textarea name="pesan" id="cPesan" rows="5" maxlength="600" required></textarea>
+          <small class="count" id="cCount">0 / 600</small>
+          <small class="err" data-for="cPesan">Tulis pesan minimal 10 karakter.</small>
+        </label>
+        <button class="btn btn-primary btn-send" type="submit"><span>Kirim</span> <svg class="ic plane"><use href="#i-send"/></svg></button>
+
+        <div class="sent" id="sent" hidden>
+          <svg class="sent-art" viewBox="0 0 120 90" aria-hidden="true">
+            <rect x="10" y="20" width="80" height="56" rx="8" fill="#E6EEE2" stroke="#67836C" stroke-width="3"/>
+            <path d="M12 24l38 28 38-28" fill="none" stroke="#67836C" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="92" cy="26" r="16" fill="#67836C"/><path d="M85 26l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="h3">Terima kasih, <span id="sentName"></span>!</h3>
+          <p class="muted" id="sentText">Pesanmu sudah tercatat. Satu langkah kecil darimu sangat berarti.</p>
+          <button class="btn btn-ghost btn-small" id="sendAgain" type="button">Kirim pesan lain</button>
+        </div>
+      </form>
+
+      <div class="faq reveal" style="--d:.1s">
+        <h3 class="h3">Pertanyaan yang sering muncul</h3>
+        <details>
+          <summary>Apakah kantong "ramah lingkungan" pasti aman dibuang?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>Belum tentu. Banyak kantong berlabel <i>biodegradable</i> hanya bisa terurai di fasilitas pengomposan khusus dengan suhu tinggi. Pilihan terbaik tetap tas yang bisa dipakai berulang kali.</p>
+        </details>
+        <details>
+          <summary>Saya tinggal di daerah tanpa bank sampah. Bagaimana?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>Mulailah dari mengurangi. Plastik yang bersih dan kering bisa dikumpulkan untuk pengepul atau pemulung. Kamu juga bisa mengajak RT/RW membentuk bank sampah kecil. Baca panduannya di bagian Artikel.</p>
+        </details>
+        <details>
+          <summary>Apakah membakar sampah plastik boleh?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>Sebaiknya tidak. Asap pembakaran plastik mengandung zat berbahaya seperti dioksin yang buruk untuk pernapasan dan lingkungan.</p>
+        </details>
+        <details>
+          <summary>Apakah progres tantangan dan poin saya tersimpan?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>Ya, semuanya tersimpan di browser perangkatmu (localStorage). Tidak ada data yang dikirim ke server. Jika kamu menghapus data browser, progres akan kembali dari awal.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PENUTUP ============ -->
+<section class="journey-up">
+  <div class="wrap">
+    <h2 class="reveal">Lebih dari sekadar informasi</h2>
+    <div class="zigzag reveal" style="--d:.1s">
+      <svg viewBox="0 0 900 220" class="zig-svg" aria-hidden="true">
+        <path class="zig-path" d="M40 190 L180 70 L280 150 L420 40 L520 120" />
+        <path class="zig-arrow" d="M600 190 L826 45" />
+        <path d="M884 8 L812 14 L848 70 Z" fill="#7DB07F"/>
+      </svg>
+      <ol class="zig-labels">
+        <li><b>Akses Informasi</b><span>Tahu faktanya</span></li>
+        <li><b>Dorongan Aksi</b><span>Mau mencoba</span></li>
+        <li><b>Perubahan Kebiasaan</b><span>Jadi bagian dari hidup</span></li>
+      </ol>
+    </div>
+    <p class="journey-up-text reveal">Sadar Lingkungan tidak dirancang sebagai ensiklopedia. Lewat tips praktis, kuis, dan tantangan, kami ingin mengajak kamu <b>benar-benar berubah</b>, sedikit demi sedikit.</p>
+  </div>
+</section>
+
+<section class="cta" id="mulai">
+  <div class="wrap cta-inner">
+    <svg class="cta-leaf reveal" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54C8 30 22 12 54 8c2 28-12 44-40 46Z" fill="none" stroke="#F3E6CC" stroke-width="3" stroke-linejoin="round"/><path d="M54 8 10 54M30 32l-2-10M30 32l10 2M22 40l-1-8M22 40l8 1" stroke="#F3E6CC" stroke-width="3" stroke-linecap="round"/></svg>
+    <h2 class="reveal">Mari Wujudkan Bersama.</h2>
+    <p class="cta-sub reveal">Mulai bangun kebiasaan "Sadar Lingkungan" hari ini.</p>
+    <a href="#tantangan" class="btn btn-light reveal">Mulai Tantangan <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+  <svg class="cta-ground" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80C120 20 200 120 360 110s200-40 360-30 260 50 400 30 220-60 320-40v90H0Z" fill="#8FA88A" opacity=".5"/>
+    <path d="M0 130c240-20 480 10 720 0s480-20 720 0v30H0Z" fill="#B59A78"/>
+  </svg>
+  <svg class="cta-sprout" viewBox="0 0 120 140" aria-hidden="true">
+    <path class="stem" d="M60 140V70"/>
+    <path class="lf lf-l" d="M60 86C40 88 26 74 24 56c20-2 34 10 36 30Z"/>
+    <path class="lf lf-r" d="M60 74C64 50 80 36 100 36c0 22-16 38-40 38Z"/>
+  </svg>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a href="#beranda" class="brand brand-light">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 33C6 21 13 9 33 6c1 15-6 26-21 27" fill="#A8C9AE"/><path d="M33 6C24 13 16 22 9 34" fill="none" stroke="#2E4234" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Sadar<br>Lingkungan</span>
+      </a>
+      <p>Website edukasi pengurangan sampah plastik sehari-hari untuk semua kalangan.</p>
+    </div>
+    <div>
+      <h4>Jelajahi</h4>
+      <ul>
+        <li><a href="#edukasi">Edukasi Plastik</a></li>
+        <li><a href="#tips">Tips Harian</a></li>
+        <li><a href="#daur-ulang">Daur Ulang</a></li>
+        <li><a href="#tantangan">Tantangan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>&nbsp;</h4>
+      <ul>
+        <li><a href="#kuis">Kuis Edukasi</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#artikel">Artikel</a></li>
+        <li><a href="#kontak">Kontak &amp; Saran</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sumber rujukan</h4>
+      <ul class="src">
+        <li>SIPSN, Kementerian Lingkungan Hidup</li>
+        <li>NOAA Marine Debris Program</li>
+        <li>UNEP: <i>Beat Plastic Pollution</i></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="yearFoot">2026</span> Sadar Lingkungan. Kurangi plastik, selamatkan bumi.</p>
+    <a href="#beranda" class="to-top">Kembali ke atas <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</footer>
+
+<!-- Modal artikel -->
+<div class="modal" id="artModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <article class="modal-box" role="dialog" aria-modal="true" aria-labelledby="artTitle">
+    <div class="read-progress"><span id="readBar"></span></div>
+    <button class="icon-close" data-close aria-label="Tutup artikel"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="modal-scroll" id="artScroll">
+      <div class="art-cover" id="artCover"></div>
+      <div class="art-body">
+        <p class="art-meta" id="artMeta"></p>
+        <h2 id="artTitle"></h2>
+        <div id="artContent"></div>
+        <div class="art-done" id="artDone" hidden><svg class="ic"><use href="#i-check"/></svg> Selesai dibaca · +5 Poin Hijau</div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- Lightbox galeri -->
+<div class="modal lightbox" id="lightbox" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <figure class="lb-box" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+    <button class="icon-close" data-close aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Sebelumnya"><svg class="ic"><use href="#i-arrow"/></svg></button>
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Berikutnya"><svg class="ic"><use href="#i-arrow"/></svg></button>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/games.js"></script>
+</body>
+</html>
