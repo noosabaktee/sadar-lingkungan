@@ -6,10 +6,14 @@
 
 const DATA = {};
 
-/* Alamat email pengelola untuk formulir Kontak & Saran.
-   Kosongkan ("") jika belum ada: pesan hanya disimpan di perangkat pengunjung.
-   Jika diisi, tombol Kirim akan membuka aplikasi email dengan pesan yang sudah terisi. */
-DATA.contactEmail = "";
+/* Alamat email penerima formulir Kontak & Saran.
+   Pesan dikirim lewat layanan gratis FormSubmit (https://formsubmit.co), jadi tidak perlu server.
+   - Pengiriman PERTAMA memicu email "Activate Form" ke alamat ini. Klik tautannya sekali,
+     setelah itu semua pesan langsung masuk ke inbox.
+   - FormSubmit tidak bekerja jika index.html dibuka langsung sebagai file (file:///...).
+     Website harus diakses lewat hosting (GitHub Pages, Netlify, dll.) atau server lokal.
+   - Kosongkan ("") untuk mematikan pengiriman: pesan hanya disimpan di perangkat pengunjung. */
+DATA.contactEmail = "qawisaid3@gmail.com";
 
 /* ---------- 7 jenis plastik (kode resin) ---------- */
 DATA.resin = [

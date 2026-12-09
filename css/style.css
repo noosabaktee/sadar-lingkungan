@@ -807,6 +807,10 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius
 .seg input:checked + span { background: var(--sage-600); border-color: var(--sage-600); color: #FFFCF6; }
 .seg input:focus-visible + span { outline: 3px solid var(--sky-700); outline-offset: 2px; }
 .btn-send { justify-self: start; }
+.btn-send.sending { opacity: .75; cursor: progress; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.send-err { background: #FFF7F2; border: 1.5px solid var(--clay-400); border-radius: 14px; padding: .9rem 1rem; display: grid; gap: .7rem; justify-items: start; animation: fadeSwap .35s var(--ease); }
+.send-err p { margin: 0; color: var(--clay-700); font-weight: 600; font-size: .92rem; }
 .btn-send.flying .plane { animation: planeFly .9s var(--ease) forwards; }
 @keyframes planeFly { 40% { transform: translate(-4px, 4px); } 100% { transform: translate(120px, -60px) rotate(12deg); opacity: 0; } }
 .sent { position: absolute; inset: 0; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; animation: fadeSwap .5s var(--ease); }

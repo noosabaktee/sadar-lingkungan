@@ -537,35 +537,83 @@
   function setInvalid(id, bad) { $("#" + id).closest(".field").classList.toggle("invalid", bad); }
   ["cNama", "cEmail", "cPesan"].forEach(id => $("#" + id).addEventListener("input", () => setInvalid(id, false)));
 
-  form.addEventListener("submit", (e) => {
+  const btn = $(".btn-send", form), btnLabel = $("span", btn);
+  const errBox = $("#sendErr"), errText = $("#sendErrText"), mailtoBtn = $("#sendMailto");
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // Kirim ke email lewat FormSubmit (tanpa server). Melempar error jika gagal.
+  async function sendEmail(d) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DATA.contactEmail)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `[Sadar Lingkungan] ${d.jenis} dari ${d.nama}`,
+          _template: "table",
+          Nama: d.nama,
+          email: d.email || "(tidak diisi)",
+          "Jenis pesan": d.jenis,
+          Pesan: d.pesan,
+          Waktu: new Date().toLocaleString("id-ID")
+        }),
+        signal: ctrl.signal
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) !== "true") throw new Error(json.message || `HTTP ${res.status}`);
+    } finally { clearTimeout(timer); }
+  }
+
+  function showSent(nama, text) {
+    $("#sentName").textContent = nama.split(" ")[0];
+    $("#sentText").textContent = text;
+    $("#sent").hidden = false;
+    Points.add(5, "Mengirim saran", "contact");
+  }
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (btn.disabled) return;
     const nama = $("#cNama").value.trim(), email = $("#cEmail").value.trim(), msg = pesan.value.trim();
     const badNama = !nama, badEmail = email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), badMsg = msg.length < 10;
     setInvalid("cNama", badNama); setInvalid("cEmail", !!badEmail); setInvalid("cPesan", badMsg);
     if (badNama || badEmail || badMsg) { form.querySelector(".invalid input, .invalid textarea")?.focus(); return; }
+    if (form.elements._honey.value) return; // diisi bot
 
     const jenis = form.querySelector("input[name=jenis]:checked").value;
+    const data = { nama, email, jenis, pesan: msg };
+    // cadangan di perangkat
     const list = store.get("messages", []);
-    list.push({ nama, email, jenis, pesan: msg, waktu: new Date().toISOString() });
+    list.push({ ...data, waktu: new Date().toISOString() });
     store.set("messages", list);
 
-    const btn = $(".btn-send", form);
-    btn.classList.add("flying"); btn.disabled = true;
-    setTimeout(() => {
-      $("#sentName").textContent = nama.split(" ")[0];
-      $("#sent").hidden = false;
-      btn.classList.remove("flying"); btn.disabled = false;
-      Points.add(5, "Mengirim saran", "contact");
-      // Jika alamat email pengelola diisi di data.js, buka aplikasi email dengan pesan siap kirim
-      if (DATA.contactEmail) {
-        $("#sentText").textContent = "Aplikasi email kamu akan terbuka. Tekan kirim di sana agar pesan sampai ke pengelola.";
-        const subject = encodeURIComponent(`[Sadar Lingkungan] ${jenis} dari ${nama}`);
-        const body = encodeURIComponent(`${msg}\n\n— ${nama}${email ? " (" + email + ")" : ""}`);
-        location.href = `mailto:${DATA.contactEmail}?subject=${subject}&body=${body}`;
-      }
-    }, reduceMotion ? 0 : 850);
+    errBox.hidden = true;
+    if (!DATA.contactEmail) {
+      showSent(nama, "Pesanmu sudah tercatat. Satu langkah kecil darimu sangat berarti.");
+      return;
+    }
+
+    btn.disabled = true; btn.classList.add("sending"); btnLabel.textContent = "Mengirim…";
+    try {
+      await Promise.all([sendEmail(data), wait(reduceMotion ? 0 : 600)]);
+      btn.classList.add("flying");
+      await wait(reduceMotion ? 0 : 850);
+      showSent(nama, "Pesanmu sudah terkirim ke email tim Sadar Lingkungan. Terima kasih atas masukannya!");
+    } catch (err) {
+      const subject = encodeURIComponent(`[Sadar Lingkungan] ${jenis} dari ${nama}`);
+      const body = encodeURIComponent(`${msg}\n\n— ${nama}${email ? " (" + email + ")" : ""}`);
+      mailtoBtn.href = `mailto:${DATA.contactEmail}?subject=${subject}&body=${body}`;
+      errText.textContent = location.protocol === "file:"
+        ? "Pengiriman otomatis hanya berfungsi saat website dibuka dari hosting, bukan dari file di komputer. Kamu tetap bisa mengirim lewat aplikasi email."
+        : "Pesan belum berhasil terkirim. Periksa koneksi internet lalu coba lagi, atau kirim lewat aplikasi email.";
+      errBox.hidden = false;
+      console.warn("Gagal mengirim pesan:", err);
+    } finally {
+      btn.disabled = false; btn.classList.remove("sending", "flying"); btnLabel.textContent = "Kirim";
+    }
   });
   $("#sendAgain").addEventListener("click", () => {
-    form.reset(); $("#cCount").textContent = "0 / 600"; $("#sent").hidden = true; $("#cNama").focus();
+    form.reset(); $("#cCount").textContent = "0 / 600"; $("#sent").hidden = true; errBox.hidden = true; $("#cNama").focus();
   });
 })();

@@ -918,6 +918,12 @@
           <small class="count" id="cCount">0 / 600</small>
           <small class="err" data-for="cPesan">Tulis pesan minimal 10 karakter.</small>
         </label>
+        <!-- jebakan bot: dibiarkan kosong oleh manusia -->
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="send-err" id="sendErr" role="alert" hidden>
+          <p id="sendErrText">Pesan belum berhasil terkirim. Periksa koneksi internet lalu coba lagi.</p>
+          <a class="btn btn-ghost btn-small" id="sendMailto" href="#"><svg class="ic"><use href="#i-mail"/></svg> Kirim lewat aplikasi email</a>
+        </div>
         <button class="btn btn-primary btn-send" type="submit"><span>Kirim</span> <svg class="ic plane"><use href="#i-send"/></svg></button>
 
         <div class="sent" id="sent" hidden>
